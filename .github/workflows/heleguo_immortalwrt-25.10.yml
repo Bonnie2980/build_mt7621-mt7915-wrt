@@ -7,7 +7,7 @@
 #
 #
 
-name: build heleguo lede
+name: build heleguo immortalwrt-25.12
 
 on: 
   workflow_dispatch:
@@ -16,27 +16,15 @@ on:
         type: choice
         description: 'please choice device to compile'
         options:
-        - JCG_Q20
-        - JCG_Q10Pro
-        - KONKA_KOMI-A8
-        - MAIPU_MPAX18
-        - ZTT_RX6000
         - Qihoo360_T6GS
-        - Qihoo360_T6M
-        - Qihoo360_T6U
-        - FCJ_GAX1800_White
-        - FCJ_GAX1800_Black
-        - HBD_WRL18M4GD
-        - SIM_AX1800T
-        - Haier_HAR_20S2U1
-        default: JCG_Q20
+        default: Qihoo360_T6GS
 env:
   REPO_URL: https://github.com/vb1980/mt7621-mt7915-wrt.git
-  REPO_BRANCH: lede-heleguo
-  CONFIG_FOLDER: lede-heleguo/configs
-  SCRIPT_FOLDER: lede-heleguo/scripts
+  REPO_BRANCH: immortalwrt-heleguo
+  CONFIG_FOLDER: immortalwrt-heleguo/configs
+  SCRIPT_FOLDER: immortalwrt-heleguo/scripts
   FEEDS_CONF: feeds.conf.default
-  DIY_P1_SH: lede-heleguo/scripts/diy-part1.sh
+  DIY_P1_SH: immortalwrt-heleguo/scripts/diy-part1.sh
   UPLOAD_BIN_DIR: false
   UPLOAD_FIRMWARE: true
   TZ: Asia/Shanghai
@@ -56,61 +44,13 @@ jobs:
         key: "${{ github.event.inputs.device }}"
         map: |
           {
-            "KONKA_KOMI-A8": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/KONKA_KOMI_A8.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_konka_komi_a8.sh"
-            },
-            "MAIPU_MPAX18": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/MAIPU_MPAX18.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_maipu_mpax18.sh"
-            },
-            "ZTT_RX6000": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/ZTT_RX6000.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_ztt_rx6000.sh"
-            },
             "Qihoo360_T6GS": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6GS.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6gs.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6gs.sh"
             },
-            "Qihoo360_T6M": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6M.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6m.sh"
-            },
-            "Qihoo360_T6U": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6U.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6u.sh"
-            },
-            "JCG_Q20": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q20.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
-            },
-            "JCG_Q10Pro": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q10Pro.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q10pro.sh"
-            },
-            "FCJ_GAX1800_White": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/FCJ_GAX1800_White.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_fcj_gax1800_white.sh"
-            },
-            "FCJ_GAX1800_Black": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/FCJ_GAX1800_Black.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_fcj_gax1800_black.sh"
-            },
-            "HBD_WRL18M4GD": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/HBD_WRL18M4GD.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_hbd_wrl18m4gd.sh"
-            },
-            "SIM_AX1800T": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/SIM_AX1800T.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_sim_ax1800t.sh"
-            },
-            "Haier_HAR_20S2U1": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Haier_HAR_20S2U1.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_haier_har_20s2u1.sh"
-            },
             ".*": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q20.config",
-              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6gs.config",
+              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6gs.sh"
             }
           }
         export_to: env
@@ -135,8 +75,8 @@ jobs:
         libelf-dev libfuse-dev libglib2.0-dev libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses-dev libncurses5-dev \
         libncursesw5-dev libnsl-dev libpython3-dev libreadline-dev libssl-dev libtool libyaml-dev libz-dev llvm lrzsz msmtp \
         nano ninja-build ntpdate p7zip p7zip-full patch pigz pkgconf python3 python3-cryptography python3-docutils python3-pip \
-        python3-ply python3-pyelftools python3-requests python3-setuptools qemu-utils quilt re2c rsync scons sharutils \
-        squashfs-tools subversion swig tar texinfo uglifyjs unzip upx-ucl vim wget xmlto xsltproc xxd xz-utils yasm zip zlib1g-dev zstd
+        python3-ply python3-pyelftools python3-requests python3-setuptools python3-yaml qemu-utils quilt re2c rsync scons sharutils \
+        squashfs-tools subversion swig tar texinfo time uglifyjs unzip upx-ucl vim wget xmlto xsltproc xxd xz-utils yasm zip zlib1g-dev zstd
         sudo -E apt-get -qq install libfuse-dev lib32z1-dev libpcre3 libpcre3-dev clang llvm lld dos2unix
         sudo -E apt-get -qq autoremove --purge
         sudo -E systemctl daemon-reload
@@ -173,7 +113,7 @@ jobs:
       uses: stupidloud/cachewrtbuild@main
       with:
         ccache: true
-        mixkey: 'heleguo_lede_ramips_mt7621_mt7915'
+        mixkey: 'heleguo_immortalwrt_ramips_mt7621_mt7915'
         prefix: 'openwrt'
 
     - name: Load custom feeds
@@ -229,7 +169,7 @@ jobs:
       uses: actions/upload-artifact@main
       if: steps.compile.outputs.status == 'success' && env.UPLOAD_BIN_DIR == 'true'
       with:
-        name: heleguo_lede_bin${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
+        name: heleguo_immortalwrt_bin${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
         path: openwrt/bin
         
     - name: Organize files
@@ -248,7 +188,7 @@ jobs:
       uses: actions/upload-artifact@main
       if: env.UPLOAD_FIRMWARE == 'true' && steps.organize.outputs.status == 'success' && !cancelled()
       with:
-        name: heleguo_lede_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
+        name: heleguo_immortalwrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
         path: ${{ env.FIRMWARE }}
 
     - name: Delete workflow runs

@@ -6,7 +6,7 @@
 # Description: Build OpenWrt using GitHub Actions
 #
 #
-ramips_mt7621_mt7915
+
 name: build padavanonly immortalwrt-18.06
 
 on: 
