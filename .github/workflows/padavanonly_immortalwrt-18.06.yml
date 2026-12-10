@@ -6,7 +6,7 @@
 # Description: Build OpenWrt using GitHub Actions
 #
 #
-
+ramips_mt7621_mt7915
 name: build padavanonly immortalwrt-18.06
 
 on: 
@@ -38,7 +38,7 @@ env:
   CONFIG_FOLDER: immortalwrt-18.06-padavanonly/configs
   SCRIPT_FOLDER: immortalwrt-18.06-padavanonly/scripts
   FEEDS_CONF: feeds.conf.default
-  DIY_P1_SH: scripts/diy-part1.sh
+  DIY_P1_SH: immortalwrt-18.06-padavanonly/scripts/diy-part1.sh
   UPLOAD_BIN_DIR: false
   UPLOAD_FIRMWARE: true
   TZ: Asia/Shanghai
