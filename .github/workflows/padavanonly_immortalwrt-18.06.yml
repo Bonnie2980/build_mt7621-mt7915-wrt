@@ -117,7 +117,7 @@ jobs:
             "HBD_WRL18M4GD": {
               "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/hbd_wrl18m4gd.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_hbd_wrl18m4gd.sh"
-            }
+            },
             ".*": {
               "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q20.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
