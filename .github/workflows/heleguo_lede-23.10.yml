@@ -57,59 +57,59 @@ jobs:
         map: |
           {
             "KONKA_KOMI-A8": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/KONKA_KOMI_A8.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/konka_komi_a8.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_konka_komi_a8.sh"
             },
             "MAIPU_MPAX18": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/MAIPU_MPAX18.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/maipu_mpax18.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_maipu_mpax18.sh"
             },
             "ZTT_RX6000": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/ZTT_RX6000.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/ztt_rx6000.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_ztt_rx6000.sh"
             },
             "Qihoo360_T6GS": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6GS.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6gs.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6gs.sh"
             },
             "Qihoo360_T6M": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6M.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6m.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6m.sh"
             },
             "Qihoo360_T6U": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Qihoo360_T6U.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6u.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6u.sh"
             },
             "JCG_Q20": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q20.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q20.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
             },
             "JCG_Q10Pro": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q10Pro.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q10pro.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q10pro.sh"
             },
             "FCJ_GAX1800_White": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/FCJ_GAX1800_White.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/fcj_gax1800_white.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_fcj_gax1800_white.sh"
             },
             "FCJ_GAX1800_Black": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/FCJ_GAX1800_Black.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/fcj_gax1800_black.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_fcj_gax1800_black.sh"
             },
             "HBD_WRL18M4GD": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/HBD_WRL18M4GD.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/hbd_wrl18m4gd.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_hbd_wrl18m4gd.sh"
             },
             "SIM_AX1800T": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/SIM_AX1800T.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/sim_ax1800t.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_sim_ax1800t.sh"
             },
             "Haier_HAR_20S2U1": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/Haier_HAR_20S2U1.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/haier_har_20s2u1.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_haier_har_20s2u1.sh"
             },
             ".*": {
-              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/JCG_Q20.config",
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q20.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
             }
           }
