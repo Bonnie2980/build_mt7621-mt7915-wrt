@@ -16,6 +16,7 @@ on:
         type: choice
         description: 'please choice device to compile'
         options:
+        - JCG_Q20        
         - Qihoo360_T6GS
         default: Qihoo360_T6GS
 env:
@@ -44,6 +45,10 @@ jobs:
         key: "${{ github.event.inputs.device }}"
         map: |
           {
+            "JCG_Q20": {
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q20.config",
+              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_jcg_q20.sh"
+            },
             "Qihoo360_T6GS": {
               "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/qihoo360_t6gs.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_qihoo360_t6gs.sh"
