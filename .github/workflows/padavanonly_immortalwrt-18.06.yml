@@ -31,6 +31,7 @@ on:
         - Qihoo360_T6U
         - SIM_AX1800T
         - HAIR_HAR_20S2U1
+        - TPLink_WMC180
         default: JCG_Q20
 env:
   REPO_URL: https://github.com/vb1980/mt7621-mt7915-wrt.git
@@ -117,6 +118,10 @@ jobs:
             "HBD_WRL18M4GD": {
               "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/hbd_wrl18m4gd.config",
               "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_hbd_wrl18m4gd.sh"
+            },
+            "TPLink_WMC180": {
+              "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/tplink_wmc180.config",
+              "DIY_P2_SH": "${{ env.SCRIPT_FOLDER }}/diy-part2_tplink_wmc180.sh"
             },
             ".*": {
               "CONFIG_FILE": "${{ env.CONFIG_FOLDER }}/jcg_q20.config",
